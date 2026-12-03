@@ -1,0 +1,10 @@
+# Ignore Python virtual environment directories
+myenvpy/
+_pycachce_/
+
+
+#environment variables
+.env
+node_modules/
+
+
