@@ -13,7 +13,7 @@ class JobFactory:
     }
 
     @classmethod
-    def create_job(cls, job_type: str, job_id: int, **kwargs: Any) -> JobFactory:
+    def create_job(cls, job_type: str, job_id: int, **kwargs: Any) -> Job:
         """Creates a job instance based on the job type."""
         job_class = cls._registry.get(job_type)
         if not job_class:
@@ -21,7 +21,7 @@ class JobFactory:
         return job_class(job_id, **kwargs)
 
     @classmethod
-    def from_config(cls, config: Dict[str, Any]) -> JobFactory:
+    def from_config(cls, config: Dict[str, Any]) -> Job:
         """Creates a job instance from a configuration dictionary."""
         config = dict(config)  # Ensure config is a dictionary
         job_type = config.get("type")
